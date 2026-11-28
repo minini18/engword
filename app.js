@@ -389,7 +389,7 @@ function renderHome() {
     <div class="row3">
       <button class="btn" data-go="wrong">📝 오답 노트${wrongN ? `<span class="badge">${wrongN}</span>` : ''}</button>
       <button class="btn" data-go="history">📊 내 기록</button>
-      <button class="btn" data-go="add">✏️ 단어 추가</button>
+      <button class="btn" data-go="add">✏️ 단어 관리</button>
     </div>
 
     <div class="foot">
@@ -841,7 +841,7 @@ function renderAdd() {
   const round = state.rounds.find(r => r.id === d.target);
   const repo = ghRepo(), connected = !!(repo && ghToken());
 
-  $app.innerHTML = topBar('✏️ 단어 추가') + `
+  $app.innerHTML = topBar('✏️ 단어 관리') + `
     <section class="card">
       <div class="label" style="margin-top:0">어느 회차에 넣을까요?</div>
       <select id="target" class="field">
@@ -882,6 +882,22 @@ function renderAdd() {
         : `⚠️ 아직 GitHub에 연결되지 않았어요. 아래 <b>GitHub 연결 설정</b>을 해 주세요.`}</div>
       <button class="skip" id="noToken" ${d.items.length ? '' : 'disabled'}>연결 없이 저장하기 (복사해서 GitHub에 붙여넣기)</button>
     </section>
+
+    ${round ? `
+    <section class="card">
+      <div class="sec-head">
+        <h2>${esc(round.label)}${round.title ? ' · ' + esc(round.title) : ''} 단어 (${round.words.length})</h2>
+        <button class="link" id="editTitle">제목 고치기</button>
+      </div>
+      <div class="hint" style="margin:-4px 0 6px">오타가 있으면 ✏️를 눌러 고치거나 지울 수 있어요</div>
+      <ul class="wl">
+        ${round.words.map((w, i) => `<li>
+          <span class="en">${esc(w.en)}</span><span class="ko">${esc(koText(w))}</span>
+          <button class="say" data-say="${esc(w.en)}" aria-label="발음 듣기">🔊</button>
+          <button class="say edit" data-edit="${i}" aria-label="고치기">✏️</button>
+        </li>`).join('')}
+      </ul>
+    </section>` : ''}
 
     <details class="card ghset" ${connected ? '' : 'open'}>
       <summary><b>⚙️ GitHub 연결 설정</b> <span style="color:var(--muted);font-size:14px">(부모님용 · 처음 한 번)</span></summary>
@@ -943,6 +959,9 @@ function renderAdd() {
   });
 
   $app.querySelector('#save').onclick = saveDraft;
+  $app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editExistingWord(round, round.words[+b.dataset.edit]));
+  const et = $app.querySelector('#editTitle');
+  if (et) et.onclick = () => editRoundTitle(round);
   $app.querySelector('#noToken').onclick = saveWithoutToken;
   $app.querySelector('#ghSave').onclick = () => {
     const r = $app.querySelector('#ghRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
@@ -1066,6 +1085,164 @@ async function saveWithoutToken() {
   }
   const go = await askConfirm(title, sub, url ? 'GitHub 열기' : '확인', url ? '취소' : null, 'primary');
   if (go && url) window.open(url, '_blank', 'noopener');
+}
+
+/* ================= 단어 고치기 · 지우기 =================
+ * GitHub의 최신 파일을 받아 해당 줄만 바꾼 뒤 다시 저장한다 (다른 줄은 그대로) */
+
+/* 영어·뜻 입력 검사. 맞으면 {en, ko}, 틀리면 안내 문장(string)을 돌려준다 */
+function checkWord(enRaw, koRaw) {
+  const en = enRaw.trim().replace(/\s+/g, ' ');
+  const ko = koRaw.split('/').map(s => s.trim()).filter(Boolean);
+  if (!en) return '영어 단어를 써 주세요';
+  if (!/^[A-Za-z][A-Za-z '\-.]*$/.test(en)) return '영어 칸에는 영어만 써 주세요';
+  if (!ko.length) return '뜻을 써 주세요';
+  if (ko.some(k => k.includes(','))) return '뜻에는 쉼표(,) 대신 / 를 써 주세요';
+  return { en, ko };
+}
+
+/* 입력칸이 있는 창. fields: [{id, label, value, placeholder}] → 저장 시 {id: 값}, 취소 시 null, 지우기 시 'delete' */
+function formDialog(title, fields, { delLabel = '' } = {}) {
+  return new Promise(resolve => {
+    const wrap = document.createElement('div');
+    wrap.className = 'modal';
+    wrap.innerHTML = `
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <div class="modal-title">${esc(title)}</div>
+        <form autocomplete="off" style="text-align:left">
+          ${fields.map(f => `
+            <div class="label">${esc(f.label)}</div>
+            <input class="field" name="${f.id}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" autocapitalize="off" autocorrect="off" spellcheck="false">`).join('')}
+          <div class="row" style="margin-top:18px">
+            <button class="btn" type="button" data-a="cancel">취소</button>
+            <button class="btn primary" type="submit">저장</button>
+          </div>
+          ${delLabel ? `<button class="skip" type="button" data-a="del" style="color:var(--bad)">${esc(delLabel)}</button>` : ''}
+        </form>
+      </div>`;
+    const close = v => { document.removeEventListener('keydown', onKey); wrap.remove(); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') close(null); };
+    wrap.onclick = e => { if (e.target === wrap) close(null); };
+    wrap.querySelector('[data-a="cancel"]').onclick = () => close(null);
+    const del = wrap.querySelector('[data-a="del"]');
+    if (del) del.onclick = () => close('delete');
+    wrap.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      close(Object.fromEntries(fields.map(f => [f.id, wrap.querySelector(`[name="${f.id}"]`).value])));
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(wrap);
+    const first = wrap.querySelector('input');
+    first.focus(); first.setSelectionRange(first.value.length, first.value.length);
+  });
+}
+
+/* GitHub 연결이 없을 때: GitHub 편집 화면에서 직접 고치도록 안내 */
+async function needConnection(round) {
+  const repo = ghRepo();
+  const name = round.file || round.id + '.txt';
+  if (!repo) {
+    const set = $app.querySelector('.ghset');
+    if (set) { set.open = true; set.scrollIntoView({ behavior: 'smooth' }); }
+    return toast('먼저 GitHub 연결 설정을 해 주세요 👇');
+  }
+  const go = await askConfirm('GitHub 연결이 필요해요',
+    '아래 ⚙️ GitHub 연결 설정을 하면 여기서 바로 고칠 수 있어요.\n지금은 GitHub 편집 화면에서 직접 고칠 수도 있어요.',
+    'GitHub에서 고치기', '닫기', 'primary');
+  if (go) window.open(`https://github.com/${repo}/edit/${ghBranch()}/words/${encodeURIComponent(name)}`, '_blank', 'noopener');
+}
+
+/* 회차 파일을 GitHub에서 받아 transform(text)으로 바꾼 뒤 저장. 성공하면 true */
+async function commitRound(round, transform, message, doneMsg) {
+  const name = round.file || round.id + '.txt';
+  toast('저장하는 중… ⏳');
+  try {
+    const cur = await ghFetch(`/contents/words/${encodeURIComponent(name)}?ref=${ghBranch()}`);
+    let text = transform(b64dec(cur.content));
+    if (!text.endsWith('\n')) text += '\n';
+    await ghFetch(`/contents/words/${encodeURIComponent(name)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ message, content: b64enc(text), branch: ghBranch(), sha: cur.sha }),
+    });
+    const r = makeRound(name, text);
+    state.rounds = state.rounds.map(x => (x.id === r.id ? r : x));
+    store.set('cache', state.rounds);
+    renderAdd();
+    toast(`${doneMsg} 아이 기기에는 1~2분 뒤에 보여요`);
+    return true;
+  } catch (e) {
+    const msg = e.status === 'notfound'
+      ? 'GitHub 파일에서 이 단어를 찾지 못했어요.\n처음 화면의 🔄 단어 새로고침을 누른 뒤 다시 해 주세요.'
+      : ghErrorText(e);
+    await askConfirm('저장하지 못했어요 😢', msg, '확인', null, 'primary');
+    return false;
+  }
+}
+
+async function editExistingWord(round, w, typed = null) {
+  if (!ghRepo() || !ghToken()) return needConnection(round);
+  const res = await formDialog(`단어 고치기 · ${round.label}`, [
+    { id: 'en', label: '영어', value: typed ? typed.en : w.en },
+    { id: 'ko', label: '뜻 (여러 개면 / 로 나눠요)', value: typed ? typed.ko : w.ko.join('/') },
+  ], { delLabel: '🗑️ 이 단어 지우기' });
+  if (!res) return;
+
+  let next = null;   // null = 지우기
+  if (res === 'delete') {
+    if (!await askConfirm(`"${w.en}"을(를) 지울까요?`, `${round.label}에서 빠져요.`, '지우기', '취소')) return;
+  } else {
+    next = checkWord(res.en, res.ko);
+    if (typeof next === 'string') { toast(next); return editExistingWord(round, w, res); }   // 쓴 내용 그대로 다시 열기
+    if (next.en === w.en && next.ko.join('/') === w.ko.join('/')) return toast('바뀐 내용이 없어요');
+    const k = next.en.toLowerCase();
+    if (k !== w.en.toLowerCase() && round.words.some(x => x.en.toLowerCase() === k)) return toast('이 회차에 이미 있는 단어예요');
+  }
+
+  const key = w.en.toLowerCase();
+  const ok = await commitRound(round, text => {
+    let found = false;
+    const out = [];
+    for (const line of text.split(/\r?\n/)) {
+      const p = parseWords(line).words[0];
+      if (!found && p && p.en.toLowerCase() === key) {
+        found = true;
+        if (next) out.push(wordLine(next));
+        continue;
+      }
+      out.push(line);
+    }
+    if (!found) { const e = new Error('notfound'); e.status = 'notfound'; throw e; }
+    return out.join('\n').replace(/\n+$/, '\n');
+  }, next ? `단어 수정: ${round.label} ${w.en} → ${next.en}` : `단어 삭제: ${round.label} ${w.en}`,
+     next ? '고쳤어요! ✅' : '지웠어요!');
+
+  // 오답 노트에 있던 단어도 같이 고친다
+  if (ok) {
+    const m = getWrong();
+    if (m[key]) {
+      const old = m[key]; delete m[key];
+      if (next) m[next.en.toLowerCase()] = { ...old, en: next.en, ko: next.ko };
+      store.set('wrong', m);
+    }
+  }
+}
+
+async function editRoundTitle(round) {
+  if (!ghRepo() || !ghToken()) return needConnection(round);
+  const res = await formDialog(`${round.label} 제목 고치기`, [
+    { id: 'title', label: '회차 제목 (비워 두면 제목 없음)', value: round.title, placeholder: '예: 동물' },
+  ]);
+  if (!res) return;
+  const title = res.title.trim().replace(/^#+\s*/, '');
+  if (title === round.title) return toast('바뀐 내용이 없어요');
+  await commitRound(round, text => {
+    const lines = text.split(/\r?\n/);
+    const i = lines.findIndex(l => l.trim());
+    const hasTitle = i >= 0 && lines[i].trim().startsWith('#');
+    if (hasTitle) { if (title) lines[i] = `# ${title}`; else lines.splice(i, 1); }
+    else if (title) lines.unshift(`# ${title}`);
+    return lines.join('\n').replace(/^\n+/, '');
+  }, `회차 제목: ${round.label} ${round.title || '(없음)'} → ${title || '(없음)'}`, '제목을 고쳤어요! ✅');
 }
 
 /* ================= 화면: 기록 ================= */

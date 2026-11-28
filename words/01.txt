@@ -12,3 +12,15 @@ upset, 속상한
 tired, 피곤한
 relaxed, 느긋한/여유있는
 feel, 느끼다
+sick, 아픈
+worried, 걱정하는
+bored, 지루해 하는
+great, 정말 좋은
+excited, 신이 난/흥분한
+terrifed, 무서워하는
+gloomy, 우울한
+pleasant, 기분 좋은
+nervous, 불안해 하는
+surprised, 놀란
+alone, 혼자
+lonely, 외로운
