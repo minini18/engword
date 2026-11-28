@@ -18,9 +18,9 @@ eye, 눈
 eyebrow, 눈썹
 ear, 귀
 nose, 코
-cheek, 볼/빰
+cheek, 볼/뺨
 mouth, 입
 lip, 입술
 tooth, 치아
-shin, 턱
+chin, 턱
 neck, 목
