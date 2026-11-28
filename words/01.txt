@@ -1,0 +1,14 @@
+# 감정
+happy, 행복한/행복
+sad, 슬픈
+good, 즐거운/기쁜
+bad, 기분 나쁜/불쾌한
+hungry, 배고픈
+full, 배부른
+angry, 화난
+scared, 겁먹은/무서워하는
+glad, 기쁜
+upset, 속상한
+tired, 피곤한
+relaxed, 느긋한/여유있는
+feel, 느끼다
