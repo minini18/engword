@@ -1,0 +1,26 @@
+# Day 7 · 친구와의 활동을 나타내는 단어들
+you, 너
+they, 그들
+we, 우리
+chat, 수다를 떨다/채팅을 하다
+voice, 목소리
+laugh, 웃다
+smile, 미소 짓다
+tease, 놀리다
+fight, 싸우다
+hate, 미워하다
+very, 매우/아주
+with, ~와 함께
+true, 사실인/맞는
+false, 틀린
+forget, 잊다
+mistake, 실수
+promise, 약속하다
+appointment, 약속
+keep, 유지하다/(약속을) 지키다
+secret, 비밀
+gather, 모이다
+meeting, 만남/회의
+agree, 동의하다
+letter, 편지
+send, 보내다

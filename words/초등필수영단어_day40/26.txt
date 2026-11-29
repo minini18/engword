@@ -1,0 +1,26 @@
+# Day 26 · 운동을 나타내는 단어들
+baseball, 야구
+throw, 던지다
+catch, 잡다
+basketball, 농구
+basket, 바구니
+soccer, 축구
+football, 축구
+kick, (발로) 차다
+volleyball, 배구
+badminton, 배드민턴
+tennis, 테니스
+ping pong, 탁구
+practice, 연습/연습하다
+yoga, 요가
+dodgeball, 피구
+bowling, 볼링
+jogging, 조깅
+marathon, 마라톤
+race, 경주/달리기
+match, 경기/시합
+team, 팀/단체
+rule, 규칙
+win, 이기다
+lose, 지다
+try, 노력하다

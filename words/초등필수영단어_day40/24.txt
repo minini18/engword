@@ -1,0 +1,26 @@
+# Day 24 · 날씨를 나타내는 단어들
+weather, 날씨
+sun, 해/태양
+sunny, 화창한
+clear, 맑은
+cloud, 구름
+cloudy, 구름이 낀
+wind, 바람
+windy, 바람이 부는
+rain, 비
+rainy, 비가 오는
+rainbow, 무지개
+snow, 눈
+snowy, 눈이 오는
+fog, 안개
+foggy, 안개가 낀
+hot, 더운/뜨거운
+warm, 따뜻한
+cool, 시원한
+chilly, 쌀쌀한
+cold, 추운
+freezing, (얼 정도로) 너무나 추운
+storm, 폭풍우
+stormy, 폭풍우가 몰아치는
+lightning, 번개
+thunder, 천둥

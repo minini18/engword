@@ -1,0 +1,26 @@
+# Day 21 · 서수를 나타내는 단어들
+first, 첫 번째
+second, 두 번째
+third, 세 번째
+fourth, 네 번째
+fifth, 다섯 번째
+sixth, 여섯 번째
+seventh, 일곱 번째
+eighth, 여덟 번째
+ninth, 아홉 번째
+tenth, 열 번째
+eleventh, 열한 번째
+twelfth, 열두 번째
+thirteenth, 열세 번째
+fourteenth, 열네 번째
+fifteenth, 열다섯 번째
+sixteenth, 열여섯 번째
+seventeenth, 열일곱 번째
+eighteenth, 열여덟 번째
+nineteenth, 열아홉 번째
+twentieth, 스무 번째
+twenty-first, 스물한 번째
+twenty-second, 스물두 번째
+twenty-third, 스물세 번째
+hundredth, 백 번째
+thousandth, 천 번째

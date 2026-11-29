@@ -1,0 +1,25 @@
+# Day 34 · 길 찾기와 관련된 단어들
+way, 길
+road, 도로/길
+street, 거리/도로
+east, 동쪽
+west, 서쪽
+south, 남쪽
+north, 북쪽
+here, 여기에
+left, 왼쪽
+right, 오른쪽
+understand, 이해하다
+anyway, 어쨌든
+near, 가까이/가까운
+far, 멀리
+away, 떨어져
+straight, 똑바로/곧장
+turn, 돌다
+corner, 모퉁이
+front, 앞쪽
+side, 옆/측면
+next, 다음의/옆의
+map, 지도
+hurry, 서두르다
+pass, 지나가다/통과하다

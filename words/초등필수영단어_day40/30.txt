@@ -1,0 +1,26 @@
+# Day 30 · 교통수단을 나타내는 단어들
+traffic, 교통/차량들
+car, 자동차
+drive, 운전하다
+subway, 지하철
+train, 기차
+airplane, 비행기
+fly, 날다
+airport, 공항
+boat, 배/보트
+ship, 배
+ride, (교통수단을) 타다
+fast, 빠른
+quick, 빠른
+slow, 느린
+slowly, 느리게
+dangerous, 위험한
+accident, 사고
+hurt, 다친/아프다
+fever, 열
+ill, 아픈
+pain, 통증
+stomachache, 복통
+headache, 두통
+toothache, 치통
+well, 잘/좋게

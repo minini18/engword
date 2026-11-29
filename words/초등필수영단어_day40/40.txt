@@ -1,0 +1,25 @@
+# Day 40 · 자연을 나타내는 단어들
+nature, 자연
+earth, 지구/땅/흙
+moon, 달
+star, 별
+world, 세계/세상
+land, 땅/육지
+ocean, 대양/바다
+sea, 바다
+lake, 호수
+river, 강
+wide, 넓은
+mountain, 산
+hill, 언덕
+field, 들판/밭
+air, 공기
+stone, 돌
+rock, 바위
+cave, 동굴
+plant, 식물
+grass, 잔디/풀
+tree, 나무
+leaf, 나뭇잎
+wood, 나무/목재
+grow, 자라다

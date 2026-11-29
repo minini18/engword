@@ -1,0 +1,26 @@
+# Day 18 · 교실을 나타내는 단어들
+school, 학교
+classroom, 교실
+class, 학급/수업
+lesson, 수업
+blackboard, 칠판
+chalk, 분필
+learn, 배우다
+group, 무리/그룹
+middle, 중앙/가운데
+absent, 결석한
+page, 페이지/쪽
+example, 예
+point, 요점/가리키다
+ask, 묻다/물어 보다
+question, 질문
+answer, 답/답하다
+test, 시험
+problem, 문제/곤란한 일
+knock, 두드리다
+correct, 맞는/정확한
+wrong, 틀린/잘못된
+quiet, 조용한
+loud, 시끄러운
+noise, 소리/소음
+repeat, 반복하다

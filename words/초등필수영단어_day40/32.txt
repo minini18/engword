@@ -1,0 +1,25 @@
+# Day 32 · 색깔·모양을 나타내는 단어들
+color, 색깔
+black, 검은색
+blue, 파란색
+brown, 갈색
+gold, 금색
+gray, 회색
+green, 초록색
+white, 흰색
+yellow, 노란색
+pink, 분홍색
+purple, 보라색
+red, 빨간색
+dark, 어두운
+deep, 깊은/짙은
+shape, 모양/형태
+circle, 원/동그라미
+round, 둥근 모양/둥근
+square, 정사각형
+rectangle, 직사각형
+triangle, 삼각형
+cone, 원뿔
+broad, 넓은
+better, 더 좋은
+worse, 더 나쁜

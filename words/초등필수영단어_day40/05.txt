@@ -1,0 +1,26 @@
+# Day 5 · 외모를 나타내는 단어들
+friend, 친구
+boy, 남자 아이/소년
+girl, 여자 아이/소녀
+pretty, 예쁜/매력적인
+beautiful, 아름다운
+handsome, (남자가) 멋진/잘생긴
+young, 어린/젊은
+cute, 귀여운
+slim, 날씬한
+skinny, 비쩍 마른
+look, 외모/보다
+she, 그녀
+big, 큰
+small, 작은
+tiny, 아주 작은
+heavy, 무거운
+light, 가벼운
+long, 긴
+short, 짧은/키가 작은
+bald, 대머리의
+pony tail, 포니테일
+neat, 단정한/정돈된
+tidy, 깔끔한/정돈된
+wavy, 구불구불한
+curly, 곱슬곱슬한

@@ -1,0 +1,26 @@
+# Day 16 · 나의 하루를 나타내는 단어들
+morning, 아침
+breakfast, 아침 식사
+wake, (잠에서) 깨다
+afternoon, 오후
+lunch, 점심 식사
+eat, 먹다
+evening, 저녁
+dinner, 저녁 식사
+drink, 마시다
+night, 밤
+sleep, 잠자다
+dream, 꿈을 꾸다
+ready, 준비가 된
+early, 일찍/이른
+late, 늦은/지각한
+busy, 바쁜
+homework, 숙제
+arrive, 도착하다
+home, 집
+begin, 시작하다
+finish, 끝내다/마치다
+end, 끝/끝내다
+hear, 듣다
+open, 열다
+health, 건강

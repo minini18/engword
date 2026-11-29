@@ -1,0 +1,26 @@
+# Day 10 · 반려동물을 나타내는 단어들
+pet, 반려동물
+dog, 개
+puppy, 강아지
+cat, 고양이
+kitty, 새끼 고양이
+tail, 꼬리
+wag, 흔들다
+bark, 짖다
+raise, 키우다/기르다
+feed, 먹이/먹이를 주다
+bird, 새
+little, 작은/어린
+nest, 둥지
+parrot, 앵무새
+chicken, 닭
+rabbit, 토끼
+pat, 쓰다듬다/토닥거리다
+spider, 거미
+die, 죽다
+monkey, 원숭이
+hamster, 햄스터
+hedgehog, 고슴도치
+goldfish, 금붕어
+fishbowl, 어항
+frog, 개구리

@@ -1,0 +1,24 @@
+# Day 33 · 다양한 인사말
+Hello!, 안녕!
+Hi!, 안녕!
+Good afternoon!, (오후 인사) 안녕!
+Hey!, 이봐! (남을 부를 때)
+Fine!, 좋아!
+Welcome!, 환영해!
+Nice to meet you., 만나서 반가워.
+Bye!, 안녕! (헤어질 때)
+See you again., 또 봐.
+Yes., 네. / 응. / 그래.
+No., 아니(요).
+Sorry!, 미안해(요)!
+Excuse me., 실례합니다.
+OK, 네/응/좋아
+Please!, 제발! (남에게 정중하게 부탁할 때 덧붙이는 말)
+Thank you., 고마워.
+introduce, 소개하다
+before, 전에/앞에
+after, 뒤에/후에
+matter, 문제/일
+sure, 확신하는
+let, ~하게 놓아두다
+will, ~할 것이다

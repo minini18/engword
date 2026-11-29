@@ -1,0 +1,26 @@
+# Day 39 · 쇼핑과 관련된 단어들
+buy, 사다
+sell, 팔다
+money, 돈
+price, 값/가격
+cheap, (값이) 싼
+expensive, 비싼
+count, 계산하다
+pay, 지불하다
+dollar, 달러
+coin, 동전
+spend, (비용·시간을) 쓰다
+cost, 값/비용/(값·비용이) 들다
+allowance, 용돈
+save, 저축하다/절약하다
+waste, 낭비하다
+poor, 가난한
+rich, 부유한
+wallet, 지갑
+plastic bag, 비닐봉지
+weigh, 무게를 달다
+weight, 무게
+scale, 저울
+show, 보여 주다
+line, 줄
+more, 더 많은

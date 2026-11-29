@@ -1,0 +1,26 @@
+# Day 4 · 가족을 설명하는 단어들
+man, (성인) 남자
+woman, (성인) 여자
+love, 사랑/사랑하다
+together, 함께/같이
+kid, 아이
+name, 이름/성명
+age, 나이
+old, 나이가 ~인/나이가 많은
+person, 사람
+people, 사람들
+live, 살다
+life, 인생/삶
+only, 유일한/단 하나의
+gentleman, 신사
+lady, 여성/숙녀
+Mr., ~ 씨 (남성의 성·이름 앞에)
+Ms., ~ 씨 (여성의 성·이름 앞에)
+Miss, ~ 씨 (미혼 여성)
+Mrs., ~ 부인 (기혼 여성)
+elementary school, 초등학교
+teach, 가르치다
+student, 학생
+company, 회사
+work, 일하다
+lucky, 운이 좋은

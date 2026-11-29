@@ -1,0 +1,26 @@
+# Day 31 · 마을을 설명하는 단어들
+neighborhood, 근처
+bank, 은행
+bridge, 다리
+farm, 농장
+park, 공원
+office, 사무실
+museum, 박물관
+hospital, 병원
+church, 교회
+post office, 우체국
+seaside, 해변
+town, 시내/번화가
+country, 국가
+department store, 백화점
+stadium, 경기장
+theater, 극장
+shop, 상점/가게
+station, 역
+beauty shop, 미용실
+restaurant, 식당/레스토랑
+cafe, 카페
+city hall, 시청
+market, 시장
+address, 주소
+place, 장소

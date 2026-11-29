@@ -1,0 +1,26 @@
+# Day 6 · 성격·상태를 설명하는 단어들
+bright, 발랄한/밝은
+cheerful, 쾌활한
+outgoing, 사교적인
+careful, 조심하는/주의 깊은
+wise, 현명한
+clever, 영리한
+fool, 바보
+foolish, 바보 같은
+kind, 친절한
+polite, 예의 바른
+selfish, 이기적인
+honest, 정직한
+strong, 강한
+weak, 약한
+thirsty, 목마른
+fun, 재미/재미있는
+funny, 우스운/웃기는
+lazy, 게으른
+excellent, 훌륭한
+curious, 호기심이 많은
+gentle, 순한/온화한
+talkative, 수다스러운
+ugly, 못생긴
+tall, 키가 큰
+thin, 마른

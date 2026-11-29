@@ -1,0 +1,26 @@
+# Day 25 · 계절을 나타내는 단어들
+season, 계절
+spring, 봄
+blossom, 꽃/꽃이 피다
+wonderful, 아주 멋진/훌륭한
+allergy, 알레르기
+runny nose, 콧물
+cough, 기침
+summer, 여름
+camping, 캠핑
+tent, 텐트
+ice cream, 아이스크림
+air-conditioner, 에어컨
+mosquito, 모기
+beach, 해변
+sweat, 땀/땀을 흘리다
+surfing, 파도타기/서핑
+autumn, 가을
+fall, 가을
+harvest, 추수하다
+winter, 겨울
+snowman, 눈사람
+mittens, 손모아장갑
+muffler, 목도리
+ice, 얼음
+sled, 썰매

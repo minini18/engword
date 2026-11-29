@@ -1,0 +1,26 @@
+# Day 14 · 집·집안일을 나타내는 단어들
+house, 집
+roof, 지붕
+room, 방
+garden, 정원
+flag, 깃발/기
+gate, 문/대문
+case, 상자/통
+carry, 나르다/운반하다
+help, 돕다
+pot, 화분/도자기
+put, 두다/놓다
+empty, 비어 있는
+cover, 덮다/씌우다
+find, 찾다/발견하다
+clean, 청소하다
+vacuum cleaner, 진공청소기
+mop, 대걸레/대걸레로 닦다
+washing machine, 세탁기
+laundry, 세탁물/세탁
+dirty, 더러운
+wet, 젖은/축축한
+dry, 마른/말리다
+change, 바꾸다
+use, 사용하다
+check, 확인하다

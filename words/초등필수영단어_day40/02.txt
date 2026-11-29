@@ -1,0 +1,26 @@
+# Day 2 · 내 몸을 나타내는 단어들
+body, 몸
+head, 머리
+hair, 머리카락
+shoulder, 어깨
+back, 등
+bottom, 엉덩이
+arm, 팔
+hand, 손
+finger, 손가락
+leg, 다리
+knee, 무릎
+foot, 발
+toe, 발가락
+heart, 심장/가슴
+face, 얼굴
+eye, 눈
+eyebrow, 눈썹
+ear, 귀
+nose, 코
+cheek, 볼/뺨
+mouth, 입
+lip, 입술
+tooth, 치아
+chin, 턱
+neck, 목

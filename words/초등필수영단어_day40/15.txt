@@ -1,0 +1,26 @@
+# Day 15 · 여가 활동을 나타내는 단어들
+free time, 자유 시간
+picnic, 소풍
+relax, 휴식을 취하다
+rest, 휴식
+gym, 체육관
+schedule, 일정/스케줄
+plan, 계획/계획하다
+downtown, 시내에
+travel, 여행/여행하다
+trip, 여행/여행하다
+vacation, 방학/휴가
+hide, 숨기다/감추다
+library, 도서관
+choose, 선택하다
+pick, 고르다
+lend, 빌려주다
+diary, 일기
+write, 쓰다
+study, 공부하다
+hit, 치다/때리다
+cry, 울다
+fix, 수리하다
+go, 가다
+continue, 계속하다
+stay, 머물다

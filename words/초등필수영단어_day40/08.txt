@@ -1,0 +1,26 @@
+# Day 8 · 취미를 나타내는 단어들
+hobby, 취미
+swim, 수영하다
+make, 만들다
+dance, 춤추다
+draw, 그리다
+paint, 그리다
+picture, 그림/사진
+photograph, 사진
+ride, 타다
+bicycle, 자전거
+do, ~하다
+enjoy, 즐기다
+listen, 듣다
+music, 음악
+musician, 음악가
+radio, 라디오
+sound, 소리/음
+watch, 보다
+movie, 영화
+ticket, 표/티켓
+read, 읽다
+story, 이야기
+fish, 물고기/어류
+favorite, 매우 좋아하는
+interesting, 재미있는/흥미로운

@@ -1,0 +1,26 @@
+# Day 35 · 움직임을 나타내는 단어들
+stand, 서다
+walk, 걷다
+run, 달리다
+come, 오다
+sit, 앉다/앉히다
+seat, 자리/좌석
+up, 위로
+down, 아래로
+drop, 떨어뜨리다
+pull, 당기다
+push, 밀다
+cut, 자르다
+see, 보다
+touch, 만지다
+move, 움직이다
+smell, 냄새를 맡다
+think, 생각하다
+start, 시작하다
+bend, 몸을 굽히다
+stop, 멈추다
+fill, 채우다
+say, 말하다
+tell, 말하다
+speak, 말하다
+speech, 연설

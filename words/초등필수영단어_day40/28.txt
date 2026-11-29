@@ -1,0 +1,26 @@
+# Day 28 · 옷을 나타내는 단어들
+clothes, 옷/의상
+pants, 바지
+belt, 허리띠
+jeans, 청바지
+pocket, 주머니
+skirt, 치마
+dress, 원피스/드레스
+sweater, 스웨터
+blouse, 블라우스
+button, 단추
+underwear, 속옷
+pajama, 잠옷
+socks, 양말
+pair, 쌍/짝
+sneakers, 운동화
+shoes, 신발
+boots, 부츠/장화
+necklace, 목걸이
+ring, 반지
+hat, 모자
+cap, 모자
+tie, 넥타이/묶다
+wear, 입다
+new, 새것의
+size, 크기/치수

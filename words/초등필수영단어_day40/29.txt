@@ -1,0 +1,26 @@
+# Day 29 · 직업을 나타내는 단어들
+job, 직업
+act, 연기하다
+actor, 배우
+actress, 여배우
+chef, 요리사
+scientist, 과학자
+police officer, 경찰
+firefighter, 소방관
+sing, 노래하다
+singer, 가수
+entertainer, 연예인
+model, 모델
+become, ~이 되다
+doctor, 의사
+nurse, 간호사
+dentist, 치과 의사
+vet, 수의사
+lawyer, 변호사
+president, 대통령
+king, 왕
+queen, 여왕
+prince, 왕자
+princess, 공주
+hope, 바라다
+wish, 원하다

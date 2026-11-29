@@ -1,0 +1,26 @@
+# Day 9 · 침실을 설명하는 단어들
+bedroom, 침실
+bed, 침대
+pillow, 베개
+blanket, 이불
+key, 열쇠
+chair, 의자
+glue, 풀
+desk, 책상
+paper, 종이
+pencil, 연필
+tape, 테이프
+ruler, 자
+scissors, 가위
+eraser, 지우개
+picture frame, 액자
+mirror, 거울
+globe, 지구본
+book, 책
+bookshelf, 책장
+piggy bank, 돼지 저금통
+computer, 컴퓨터
+textbook, 교과서
+word, 단어/낱말
+bag, 가방
+and, 그리고/~와/~과

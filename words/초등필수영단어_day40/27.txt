@@ -1,0 +1,26 @@
+# Day 27 · 음식을 나타내는 단어들
+food, 음식/식품
+vegetable, 채소/야채
+carrot, 당근
+corn, 옥수수
+pepper, 고추
+potato, 감자
+fruit, 과일
+apple, 사과
+grape, 포도
+peach, 복숭아
+pear, 배
+strawberry, 딸기
+watermelon, 수박
+meat, 고기
+beef, 소고기
+rice, 쌀/밥
+egg, 계란
+milk, 우유
+tea, 차
+bread, 빵
+cookie, 쿠키
+candy, 사탕
+salt, 소금
+sugar, 설탕
+butter, 버터

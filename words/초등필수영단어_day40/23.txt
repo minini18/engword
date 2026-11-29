@@ -1,0 +1,26 @@
+# Day 23 · 시간을 나타내는 단어들
+time, 시간
+yesterday, 어제
+today, 오늘
+tomorrow, 내일
+year, 년/해
+tonight, 오늘밤
+hour, 1시간/시간
+minute, 분
+o’clock, ~시 (정각)
+half, 반/절반
+past, (시간이) 지나간
+really, 진짜로/실제로
+always, 항상
+usually, 보통/대개
+often, 종종/자주
+sometimes, 가끔
+once, 한번
+never, 결코 ~않다
+now, 지금/현재
+ago, 전에
+then, 그때
+soon, 곧
+until, ~까지
+last, 지난/가장 최근의
+ahead, 앞에/앞으로

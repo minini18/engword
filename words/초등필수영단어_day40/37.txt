@@ -1,0 +1,26 @@
+# Day 37 · 명사와 관련된 단어들
+this, 이것
+that, 저것
+these, 이것들
+those, 저것들
+most, 대부분
+all, 모든
+every, 모든
+everyone, 모든 사람
+some, 조금/일부의
+something, 어떤 것/무엇
+any, 어느/어떤
+anything, 아무것/무엇이든
+nothing, 아무것도 ~ 아니다
+few, (수가) 적은
+many, (수가) 많은
+enough, 충분한
+much, (양이) 많은
+both, 둘다
+same, 같은
+different, 다른
+other, 다른/다른 것(사람)
+another, 또 하나의
+almost, 거의
+it, 그것
+not, ~아니다/~않다

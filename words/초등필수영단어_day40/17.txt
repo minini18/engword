@@ -1,0 +1,26 @@
+# Day 17 · 특별한 날을 나타내는 단어들
+birthday, 생일
+party, 파티
+invite, 초대하다
+visit, 방문하다
+congratulate, 축하하다
+present, 선물
+gift, 선물
+card, 카드
+receive, 받다
+give, 주다
+cook, 요리하다
+wait, 기다리다
+bring, 가져오다/데려오다
+set, (특정 장소에) 놓다
+New Year’s Day, 설날
+Christmas, 크리스마스
+Halloween, 핼러윈 (10월 31일 밤)
+anniversary, 기념일
+what, 무엇/어떤
+when, 언제
+where, 어디
+who, 누구
+why, 왜
+how, 어떻게
+dear, 사랑하는/소중한

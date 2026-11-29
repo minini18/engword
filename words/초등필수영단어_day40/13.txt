@@ -1,0 +1,24 @@
+# Day 13 · 부엌·화장실을 설명하는 단어들
+kitchen, 부엌/주방
+water, 물
+bottle, 병
+glass, 유리잔/유리
+fire, 불
+knife, 칼
+spoon, 숟가락
+chopstick, 젓가락
+fork, 포크
+delicious, 맛있는
+fresh, 신선한
+dish, 접시
+sweet, 달콤한
+close, 닫다
+bathroom, 화장실/세면실
+bath, 목욕/목욕하다
+brush, 빗/솔/빗질하다
+towel, 수건
+toilet, 화장실/변기
+wash, 씻다
+toothpaste, 치약
+soap, 비누
+have, 가지다/있다

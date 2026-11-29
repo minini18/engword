@@ -1,0 +1,26 @@
+# Day 12 · 거실을 설명하는 단어들
+living room, 거실
+ceiling, 천장
+door, 문
+lock, 잠그다
+wall, 벽
+window, 창문
+break, 깨다/부수다
+curtain, 커튼
+sofa, 소파
+floor, 바닥/층
+carpet, 카펫/양탄자
+about, ~에 대한
+clock, 시계
+calendar, 달력
+lamp, 램프/등
+telephone, 전화기
+call, 전화하다
+talk, 말하다/이야기하다
+fan, 선풍기
+table, 탁자
+flower, 꽃
+camera, 카메라
+umbrella, 우산
+large, 넓은
+narrow, 좁은

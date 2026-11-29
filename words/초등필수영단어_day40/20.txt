@@ -1,0 +1,26 @@
+# Day 20 · 숫자를 나타내는 단어들
+number, 숫자
+zero, 0/영
+one, 1/하나
+two, 2/둘
+three, 3/셋
+four, 4/넷
+five, 5/다섯
+six, 6/여섯
+seven, 7/일곱
+eight, 8/여덟
+nine, 9/아홉
+ten, 10/열
+eleven, 11/열하나
+twelve, 12/열둘
+thirteen, 13/열셋
+fourteen, 14/열넷
+fifteen, 15/열다섯
+sixteen, 16/열여섯
+seventeen, 17/열일곱
+eighteen, 18/열여덟
+nineteen, 19/열아홉
+twenty, 20/스물
+twenty-one, 21/스물하나
+hundred, 100/백
+thousand, 1000/천

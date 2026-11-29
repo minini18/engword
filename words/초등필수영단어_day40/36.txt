@@ -1,0 +1,26 @@
+# Day 36 · 위치와 문장들의 관계를 나타내는 단어들
+in, ~ 안에
+on, ~ 위에
+into, ~ 안으로
+out, ~ 밖으로
+inside, ~ 안쪽에
+outside, 바깥에
+over, ~ 위에
+under, ~ 아래에
+at, ~에
+because, ~때문에
+but, 그러나
+or, 또는/혹은
+so, 그래서
+between, ~ 사이에
+around, 주위에
+by, ~ 옆에
+off, (공간상으로) 멀리
+from, ~부터
+to, ~로/~쪽으로
+top, 맨 위/꼭대기
+bottom, 맨 아래
+there, 거기에
+for, ~을 위해
+too, ~도 또한
+if, 만약에 ~라면

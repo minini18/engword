@@ -1,0 +1,26 @@
+# Day 11 · 장난감을 설명하는 단어들
+toy, 장난감
+ball, 공
+balloon, 풍선
+robot, 로봇
+doll, 인형
+puppet, 인형/꼭두각시
+teddy bear, 테디 베어/곰 인형
+skates, 스케이트
+inline skates, 인라인 스케이트
+exciting, 신나는/흥미진진한
+play, 놀다
+like, 좋아하다
+blocks, 블록
+build, 짓다/만들어 내다
+jump, 뛰다/점프하다
+jump rope, 줄넘기/줄넘기 하다
+puzzle, 퍼즐
+piece, 조각
+cube puzzle, 큐브 퍼즐
+hold, 잡고 있다/쥐다
+soft, 부드러운
+hard, 딱딱한/어려운
+of, ~의
+role, 역할
+need, 필요하다

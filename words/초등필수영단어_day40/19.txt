@@ -1,0 +1,25 @@
+# Day 19 · 학습과 관련된 단어들
+Korean, 국어
+science, 과학
+English, 영어
+art, 미술
+artist, 예술가
+sketchbook, 스케치북
+crayon, 크레파스
+math, 수학
+plus, 더하기/더하다
+minus, 빼기/빼다
+review, 복습하다
+guess, 추측하다
+difficult, 어려운
+easy, 쉬운
+score, 점수
+high, 높은
+low, 낮은
+dictionary, 사전
+spell, 철자를 쓰다
+idea, 아이디어
+memorize, 암기하다
+remember, 기억하다
+mean, 의미하다
+able to, ~할 수 있는

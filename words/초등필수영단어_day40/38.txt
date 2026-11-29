@@ -1,0 +1,26 @@
+# Day 38 · 동물을 나타내는 단어들
+animal, 동물
+zoo, 동물원
+tiger, 호랑이
+lion, 사자
+elephant, 코끼리
+bear, 곰
+giraffe, 기린
+zebra, 얼룩말
+deer, 사슴
+horse, 말
+sheep, 양
+lamb, 어린 양
+dolphin, 돌고래
+wolf, 늑대
+fox, 여우
+goat, 염소
+cow, 암소/젖소
+pig, 돼지
+hen, 암탉
+duck, 오리
+mouse, 쥐
+snake, 뱀
+bat, 박쥐
+bee, 벌
+ant, 개미
