@@ -288,7 +288,7 @@ function makeRound(name, text) {
   const id = name.replace(/\.txt$/i, '');
   const num = /^\d+$/.test(id) ? parseInt(id, 10) : null;
   const { title, words } = parseWords(text);
-  return { id, file: name, label: num != null ? `${num}회차` : id, title, words };
+  return { id, file: name, label: num != null ? `Day ${num}` : id, title: title.replace(/^Day\s*\d+\s*·?\s*/i, ''), words };
 }
 
 async function loadRounds() {
@@ -335,11 +335,22 @@ function selectedLabel() {
   return `${rs[0].label} 외 ${rs.length - 1}개`;
 }
 
+/* ================= 아이에게 보이는 Day =================
+ * 40개 Day 파일이 모두 words/에 있고, 부모님이 비밀번호를 넣고 보일 Day만 고른다.
+ * 고른 목록은 그 기기에 저장된다 (아이 기기에서 골라 주세요). */
+const MANAGE_PASS = '3625';   // 아이가 실수로 바꾸지 않게 하는 잠금 (보안용 아님)
+let manageOk = false;   // Day 관리에 들어갈 때마다 비밀번호를 묻는다 (나가면 다시 잠김)
+const DEFAULT_SHOWN = ['01', '02', '03'];
+const getShown = () => new Set(store.get('shown', null) || DEFAULT_SHOWN);
+const setShown = set => store.set('shown', [...set]);
+const visibleRounds = () => { const s = getShown(); return state.rounds.filter(r => s.has(r.id)); };
+
 /* ================= 화면: 홈 ================= */
 function renderHome() {
   if (quiz) stopListening();
   quiz = null;
-  const ids = state.rounds.map(r => r.id);
+  const shownRounds = visibleRounds();
+  const ids = shownRounds.map(r => r.id);
   state.selected = new Set([...state.selected].filter(id => ids.includes(id)));
   const allOn = ids.length && ids.every(id => state.selected.has(id));
   const pool = poolWords();
@@ -354,11 +365,12 @@ function renderHome() {
 
     <section class="card">
       <div class="sec-head">
-        <h2>1. 회차 고르기</h2>
+        <h2>1. Day 고르기</h2>
         <button class="link" id="selAll">${allOn ? '모두 해제' : '모두 선택'}</button>
       </div>
       <div class="rounds">
-        ${state.rounds.map(r => `
+        ${shownRounds.length ? '' : '<div class="empty" style="grid-column:1/-1;padding:14px 0">아직 열린 Day가 없어요.<br>부모님이 <b>🔒 Day 관리</b>에서 골라 주세요.</div>'}
+        ${shownRounds.map(r => `
           <button class="round ${state.selected.has(r.id) ? 'on' : ''}" data-id="${esc(r.id)}">
             <div class="no">${esc(r.label)}</div>
             <div class="title">${esc(r.title || ' ')}</div>
@@ -389,7 +401,7 @@ function renderHome() {
     <div class="row3">
       <button class="btn" data-go="wrong">📝 오답 노트${wrongN ? `<span class="badge">${wrongN}</span>` : ''}</button>
       <button class="btn" data-go="history">📊 내 기록</button>
-      <button class="btn" data-go="add">✏️ 단어 관리</button>
+      <button class="btn" data-go="add">🔒 Day 관리</button>
     </div>
 
     <div class="foot">
@@ -415,11 +427,11 @@ function renderHome() {
   $app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { toggleMode(b.dataset.mode); redraw(); });
   $app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
     const go = b.dataset.go;
-    if ((go === 'list' || go === 'flash') && !pool.length) return toast('먼저 회차를 골라 주세요 👆');
-    ({ list: renderList, flash: () => renderFlash(pool), wrong: renderWrong, history: renderHistory, add: renderAdd })[go]();
+    if ((go === 'list' || go === 'flash') && !pool.length) return toast('먼저 Day를 골라 주세요 👆');
+    ({ list: renderList, flash: () => renderFlash(pool), wrong: renderWrong, history: renderHistory, add: () => openManage(renderManage) })[go]();
   });
   $app.querySelector('#start').onclick = () => {
-    if (!pool.length) return toast('먼저 회차를 골라 주세요 👆');
+    if (!pool.length) return toast('먼저 Day를 골라 주세요 👆');
     if (pool.length < state.count) toast(`단어가 ${pool.length}개라서 ${pool.length}문제로 할게요`);
     startQuiz(pool, state.modes, Math.min(state.count, pool.length), selectedLabel());
   };
@@ -829,6 +841,69 @@ function nextRoundId() {
   return String((nums.length ? Math.max(...nums) : 0) + 1).padStart(2, '0');
 }
 
+/* ================= 화면: Day 관리 (비밀번호) ================= */
+function openManage(next) {
+  manageOk = false;
+  $app.innerHTML = topBar('🔒 부모님 확인') + `
+    <section class="card">
+      <h2>비밀번호를 넣어 주세요</h2>
+      <form id="lockForm" class="lockform" autocomplete="off">
+        <input id="pass" class="field" type="password" inputmode="numeric" placeholder="비밀번호" autocomplete="off">
+        <button class="btn primary" type="submit">열기</button>
+      </form>
+      <div class="hint">Day 관리는 부모님만 할 수 있어요</div>
+    </section>`;
+  bindBack();
+  const inp = $app.querySelector('#pass');
+  inp.focus();
+  $app.querySelector('#lockForm').onsubmit = e => {
+    e.preventDefault();
+    if (inp.value.trim() !== MANAGE_PASS) { inp.value = ''; inp.focus(); return toast('비밀번호가 틀렸어요'); }
+    manageOk = true;
+    next();
+  };
+  window.scrollTo(0, 0);
+}
+
+function renderManage() {
+  if (!manageOk) return openManage(renderManage);
+  const shown = getShown();
+  const all = state.rounds;
+  const n = all.filter(r => shown.has(r.id)).length;
+  const allOn = all.length && n === all.length;
+  $app.innerHTML = topBar('🗂️ Day 관리', '<button class="link" id="lock">🔒 잠그기</button>') + `
+    <section class="card">
+      <div class="sec-head">
+        <h2>아이에게 보일 Day <small style="color:var(--muted);font-weight:600;font-size:15px">· ${n}개 열림</small></h2>
+        <button class="link" id="allShown">${allOn ? '모두 닫기' : '모두 열기'}</button>
+      </div>
+      <div class="hint" style="margin:-4px 0 10px">눌러서 열고 닫아요. 열린 Day만 첫 화면에 보여요. (이 기기에 저장돼요)</div>
+      <div class="rounds">
+        ${all.map(r => `
+          <button class="round ${shown.has(r.id) ? 'on' : 'off'}" data-show="${esc(r.id)}">
+            <div class="no">${esc(r.label)}</div>
+            <div class="title">${esc(r.title || ' ')}</div>
+            <div class="cnt">${r.words.length}단어 · ${shown.has(r.id) ? '열림' : '닫힘'}</div>
+          </button>`).join('')}
+      </div>
+    </section>
+    <section class="card">
+      <h2>단어 고치기 · 추가</h2>
+      <div class="hint" style="margin:-4px 0 10px">Day 안의 오타를 고치거나, 단어나 새 Day를 추가해요 (GitHub 연결 필요)</div>
+      <button class="btn soft" id="toAdd" style="width:100%">✏️ 단어 고치기 · 추가</button>
+    </section>`;
+  bindBack(() => { manageOk = false; renderHome(); });
+  const redraw = () => { const y = window.scrollY; renderManage(); window.scrollTo(0, y); };
+  $app.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+    const id = b.dataset.show, s = getShown();
+    s.has(id) ? s.delete(id) : s.add(id);
+    setShown(s); redraw();
+  });
+  $app.querySelector('#allShown').onclick = () => { setShown(allOn ? new Set() : new Set(all.map(r => r.id))); redraw(); };
+  $app.querySelector('#toAdd').onclick = renderAdd;
+  $app.querySelector('#lock').onclick = () => { manageOk = false; renderHome(); toast('잠갔어요 🔒'); };
+}
+
 // 작성 중인 단어 목록 (다른 화면에 갔다 와도 남아 있게)
 const addDraft = { target: null, title: '', items: [] };
 
@@ -843,12 +918,12 @@ function renderAdd() {
 
   $app.innerHTML = topBar('✏️ 단어 관리') + `
     <section class="card">
-      <div class="label" style="margin-top:0">어느 회차에 넣을까요?</div>
+      <div class="label" style="margin-top:0">어느 Day에 넣을까요?</div>
       <select id="target" class="field">
         ${state.rounds.map(r => `<option value="${esc(r.id)}" ${d.target === r.id ? 'selected' : ''}>${esc(r.label)}${r.title ? ' · ' + esc(r.title) : ''} (${r.words.length}단어)</option>`).join('')}
-        <option value="new" ${d.target === 'new' ? 'selected' : ''}>➕ 새 회차 만들기 (${parseInt(newId, 10)}회차)</option>
+        <option value="new" ${d.target === 'new' ? 'selected' : ''}>➕ 새 Day 만들기 (Day ${parseInt(newId, 10)})</option>
       </select>
-      ${d.target === 'new' ? `<input id="title" class="field" style="margin-top:10px" placeholder="회차 제목 (예: 동물) — 안 써도 돼요" value="${esc(d.title)}">` : ''}
+      ${d.target === 'new' ? `<input id="title" class="field" style="margin-top:10px" placeholder="Day 제목 (예: 동물) — 안 써도 돼요" value="${esc(d.title)}">` : ''}
     </section>
 
     <section class="card">
@@ -918,7 +993,7 @@ function renderAdd() {
       </div>
     </details>`;
 
-  bindBack(); bindSay();
+  bindBack(renderManage); bindSay();
 
   $app.querySelector('#target').onchange = e => { d.target = e.target.value; renderAdd(); };
   const titleIn = $app.querySelector('#title');
@@ -1015,7 +1090,7 @@ async function saveDraft() {
         catch (e) { if (e.status === 404) break; throw e; }
       }
       text = (d.title.trim() ? `# ${d.title.trim()}\n` : '') + d.items.map(wordLine).join('\n') + '\n';
-      label = `${num}회차`;
+      label = `Day ${num}`;
     } else {
       const round = state.rounds.find(r => r.id === d.target);
       name = round.file || round.id + '.txt';
@@ -1041,6 +1116,7 @@ async function saveDraft() {
       .sort((a, b) => new Intl.Collator('ko', { numeric: true }).compare(a.id, b.id));
     store.set('cache', state.rounds);
     d.items = []; d.title = ''; d.target = r.id;
+    { const sh = getShown(); sh.add(r.id); setShown(sh); }
     renderAdd();
     await askConfirm('저장했어요! 🎉', `${label}에 단어 ${added.length}개를 넣었어요.\n아이 기기에는 1~2분 뒤에 보여요.`, '확인', null, 'primary');
   } catch (e) {
@@ -1195,7 +1271,7 @@ async function editExistingWord(round, w, typed = null) {
     if (typeof next === 'string') { toast(next); return editExistingWord(round, w, res); }   // 쓴 내용 그대로 다시 열기
     if (next.en === w.en && next.ko.join('/') === w.ko.join('/')) return toast('바뀐 내용이 없어요');
     const k = next.en.toLowerCase();
-    if (k !== w.en.toLowerCase() && round.words.some(x => x.en.toLowerCase() === k)) return toast('이 회차에 이미 있는 단어예요');
+    if (k !== w.en.toLowerCase() && round.words.some(x => x.en.toLowerCase() === k)) return toast('이 Day에 이미 있는 단어예요');
   }
 
   const key = w.en.toLowerCase();
@@ -1230,7 +1306,7 @@ async function editExistingWord(round, w, typed = null) {
 async function editRoundTitle(round) {
   if (!ghRepo() || !ghToken()) return needConnection(round);
   const res = await formDialog(`${round.label} 제목 고치기`, [
-    { id: 'title', label: '회차 제목 (비워 두면 제목 없음)', value: round.title, placeholder: '예: 동물' },
+    { id: 'title', label: 'Day 제목 (비워 두면 제목 없음)', value: round.title, placeholder: '예: 동물' },
   ]);
   if (!res) return;
   const title = res.title.trim().replace(/^#+\s*/, '');
@@ -1242,7 +1318,7 @@ async function editRoundTitle(round) {
     if (hasTitle) { if (title) lines[i] = `# ${title}`; else lines.splice(i, 1); }
     else if (title) lines.unshift(`# ${title}`);
     return lines.join('\n').replace(/^\n+/, '');
-  }, `회차 제목: ${round.label} ${round.title || '(없음)'} → ${title || '(없음)'}`, '제목을 고쳤어요! ✅');
+  }, `Day 제목: ${round.label} ${round.title || '(없음)'} → ${title || '(없음)'}`, '제목을 고쳤어요! ✅');
 }
 
 /* ================= 화면: 기록 ================= */
@@ -1283,7 +1359,7 @@ async function boot(reload = false) {
     $app.innerHTML = `<div class="error"><h2>단어 파일을 찾지 못했어요 😢</h2><p><b>words</b> 폴더에 <b>01.txt</b> 같은 파일이 있는지 확인해 주세요.</p><pre># 감정\nhappy, 행복한\nsad, 슬픈</pre></div>`;
     return;
   }
-  if (!store.get('selected', null)) { state.selected = new Set([rounds[rounds.length - 1].id]); store.set('selected', [...state.selected]); }
+  if (!store.get('selected', null) && visibleRounds().length) { state.selected = new Set([visibleRounds()[0].id]); store.set('selected', [...state.selected]); }
   renderHome();
 }
 
